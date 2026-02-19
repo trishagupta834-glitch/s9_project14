@@ -1,0 +1,171 @@
+/* App.css - Lighter neon cyberpunk with flexbox for user cards */
+
+:root {
+  --neon-pink:    #ff4dd2;
+  --neon-purple:  #d066ff;
+  --neon-yellow:  #ffff66;
+  --neon-orange:  #ffaa66;
+  --neon-green:   #66ff99;
+  --bg-dark:      #140022;
+  --card-bg:      rgba(40, 10, 70, 0.55);
+  --text-light:   #f5efff;
+  --text-muted:   #d0c0ff;
+  --glow-soft:    0.4;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-light);
+  min-height: 100vh;
+  padding: 30px 20px;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(212, 102, 255, 0.08), transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(255, 77, 210, 0.07), transparent 50%);
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: 
+    linear-gradient(rgba(208, 102, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(208, 102, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: -2;
+}
+
+button {
+  display: block;
+  margin: 0 auto 40px;
+  padding: 14px 32px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(45deg, var(--neon-purple), var(--neon-pink), var(--neon-orange));
+  background-size: 300% 300%;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 
+    0 0 12px rgba(208, 102, 255, var(--glow-soft)),
+    0 0 24px rgba(255, 77, 210, var(--glow-soft)),
+    inset 0 0 8px rgba(255,255,255,0.18);
+  transition: all 0.4s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  animation: gradientFlow 10s ease infinite;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 
+    0 0 20px rgba(208, 102, 255, 0.6),
+    0 0 40px rgba(255, 77, 210, 0.5);
+}
+
+@keyframes gradientFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Flexbox container for user cards */
+.users-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  max-width: 1600px;
+  margin: 0 auto;
+  justify-content: center;
+  padding: 0 10px;
+}
+
+.user-card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.4s ease;
+  box-shadow: 
+    0 8px 25px rgba(0,0,0,0.5),
+    inset 0 0 12px rgba(208, 102, 255, 0.08);
+  border: 1px solid rgba(208, 102, 255, 0.15);
+  backdrop-filter: blur(8px);
+  
+  flex: 1 1 300px;
+  max-width: 360px;
+  min-width: 280px;
+  text-align: center;
+}
+
+.user-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 
+    0 20px 40px rgba(0,0,0,0.45),
+    0 0 25px rgba(208, 102, 255, 0.4),
+    0 0 50px rgba(255, 77, 210, 0.3),
+    inset 0 0 18px rgba(208, 102, 255, 0.12);
+  border-color: rgba(255, 102, 204, 0.5);
+}
+
+.profile-link {
+  display: block;
+  padding: 25px 20px 15px;
+  background: rgba(0,0,0,0.35);
+}
+
+.profile-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255, 77, 210, 0.4);
+  box-shadow: 0 0 20px rgba(255, 77, 210, 0.35);
+  transition: all 0.4s ease;
+}
+
+.user-card:hover .profile-img {
+  transform: scale(1.08);
+  box-shadow: 0 0 35px rgba(102, 255, 153, 0.5);
+}
+
+.user-card h3 {
+  margin: 12px 18px 10px;
+  font-size: 1.4rem;
+  color: var(--neon-yellow);
+  text-shadow: 0 0 8px rgba(255, 255, 102, 0.5);
+}
+
+.user-card p {
+  margin: 8px 18px;
+  font-size: 1rem;
+  color: #e0d4ff;
+}
+
+.user-card p strong {
+  color: var(--neon-green);
+  text-shadow: 0 0 6px rgba(102, 255, 153, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .user-card {
+    flex: 1 1 100%;
+    max-width: none;
+    min-width: 100%;
+  }
+  
+  button {
+    padding: 12px 28px;
+    font-size: 1.05rem;
+  }
+}
